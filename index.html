@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>InvestELONGO | Connecter l'avenir de l'Afrique</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #FDF8F0 0%, #FEF7E9 100%);
+      color: #2C2B2A;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Couleurs Afrique : Terre, Savane, Soleil, Végétation */
+    :root {
+      --terracotta: #C25D3A;
+      --savane: #E3B23C;
+      --acacia: #2C6E49;
+      --sable: #D9B48B;
+      --nuit-africaine: #1E2F2F;
+      --ocre: #CD7F32;
+      --kente-red: #B22234;
+      --kente-gold: #FFD700;
+      --earth-brown: #8B5A2B;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: rgba(255, 251, 240, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border: 1px solid rgba(194, 93, 58, 0.2);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, var(--terracotta), var(--acacia), var(--savane));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      background: none;
+      color: var(--terracotta);
+      margin-right: 8px;
+    }
+
+    .nav-buttons { display: flex; gap: 1rem; }
+    .btn-outline-glass {
+      background: transparent;
+      border: 1.5px solid var(--terracotta);
+      padding: 0.6rem 1.3rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--terracotta);
+    }
+    .btn-outline-glass:hover { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+    .btn-primary-grad {
+      background: linear-gradient(95deg, var(--terracotta), var(--ocre));
+      border: none;
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(194, 93, 58, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-primary-grad:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(194, 93, 58, 0.4); }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2rem 0 1.2rem 0;
+      position: relative;
+      display: inline-block;
+      color: var(--nuit-africaine);
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--terracotta), var(--savane));
+      border-radius: 4px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card-modern {
+      background: rgba(255, 252, 245, 0.95);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(217, 180, 139, 0.4);
+    }
+    .card-modern:hover { transform: translateY(-5px); box-shadow: 0 25px 40px rgba(0,0,0,0.1); background: white; }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--terracotta);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .form-group { margin-bottom: 1.2rem; position: relative; }
+    label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--nuit-africaine);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.2rem;
+      border: 1px solid #EADBC6;
+      background: #FFFFFF;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(194, 93, 58, 0.15);
+    }
+
+    /* Autocomplete pays */
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 100;
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+    }
+    .autocomplete-list li {
+      padding: 10px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #f0e6d8;
+    }
+    .autocomplete-list li:hover { background: #FDF4E6; }
+    .country-flag { font-size: 1.2rem; }
+
+    .file-zone {
+      border: 2px dashed var(--sable);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #FEF9EF;
+    }
+    .file-zone:hover { border-color: var(--terracotta); background: #FFF6E8; }
+
+    .btn-sm {
+      background: var(--acacia);
+      border: none;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-sm:hover { background: #1F5638; }
+
+    .flex-btns { display: flex; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
+    .message-info {
+      background: #FEF4E6;
+      border-left: 5px solid var(--terracotta);
+      padding: 0.8rem;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    /* Vidéo */
+    .video-container {
+      background: #FCF6EA;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid #EADBC6;
+    }
+    video {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 1rem;
+      background: #1e2f2f;
+      margin: 10px auto;
+    }
+    .timer {
+      font-family: monospace;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--terracotta);
+    }
+
+    /* Équipe style PDF */
+    .team-section {
+      background: linear-gradient(120deg, #FDF4E6 0%, #FEF7E9 100%);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #EADBC6;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .team-card {
+      text-align: center;
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1rem;
+      transition: 0.2s;
+      border-bottom: 3px solid var(--savane);
+    }
+    .team-card i {
+      font-size: 2.8rem;
+      color: var(--terracotta);
+      margin-bottom: 0.8rem;
+    }
+    .team-card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--nuit-africaine);
+    }
+    .team-card p {
+      color: #6b4c3b;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .team-role {
+      font-size: 0.8rem;
+      color: var(--acacia);
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .offer-item {
+      border-bottom: 1px solid #F0E2D0;
+      padding: 0.8rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge-offer { background: #F7E9D7; color: var(--terracotta); padding: 0.2rem 0.8rem; border-radius: 40px; font-size: 0.7rem; font-weight: 600; }
+    .rating-stars i { color: var(--savane); cursor: pointer; transition: 0.1s; }
+    .partner-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: #4a3929; }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, #1E2F2F, #2C4A3E);
+      color: #FFFAF0;
+      border-radius: 2rem 2rem 1rem 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .navbar { flex-direction: column; border-radius: 2rem; }
+      .container { padding: 1rem; }
+    }
+
+    .slogan {
+      text-align: center;
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-bottom: 2rem;
+      color: var(--terracotta);
+      font-weight: 500;
+      border-left: 4px solid var(--savane);
+      padding-left: 1rem;
+      margin-top: -0.5rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-tree"></i> InvestELONGO</div>
+    <div class="nav-buttons">
+      <button class="btn-outline-glass" id="showRegisterBtn"><i class="fas fa-user-plus"></i> Inscription</button>
+      <button class="btn-primary-grad" id="showLoginBtn"><i class="fas fa-key"></i> Connexion</button>
+    </div>
+  </div>
+  
+  <!-- Slogan puissant -->
+  <div class="slogan">
+    <i class="fas fa-quote-left"></i> Nous ne connectons pas seulement des projets, nous connectons l'avenir de l'Afrique <i class="fas fa-quote-right"></i>
+  </div>
+
+  <!-- SECTION INSCRIPTION -->
+  <div id="registerSection" style="display: block;">
+    <div class="card-modern" style="margin-bottom: 2rem;">
+      <h3><i class="fas fa-seedling"></i> Rejoindre InvestELONGO</h3>
+      <div class="form-group">
+        <label>Je m'inscris en tant que :</label>
+        <select id="roleSelect">
+          <option value="investisseur">💼 Investisseur (Financement sur compte bloqué)</option>
+          <option value="porteur">📈 Porteur de projet / Demandeur (Business plan)</option>
+          <option value="accelerateur">🚀 Accélérateur / Incubateur</option>
+          <option value="admin">🛡️ Administrateur</option>
+        </select>
+      </div>
+
+      <div class="grid-2col" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group" style="position: relative;">
+          <label><i class="fas fa-map-marker-alt"></i> Pays d'origine</label>
+          <input type="text" id="originCountry" placeholder="Tapez pour rechercher..." autocomplete="off">
+          <ul id="originAutocomplete" class="autocomplete-list" style="display: none;"></ul>
+        </div>
+        <div class="form-group" style="position: relative;">
+          <label><i class="fas fa-home"></i> Pays de résidence</label>
+          <input type="text" id="residenceCountry" placeholder="Tapez pour rechercher..." autocomplete="off">
+          <ul id="residenceAutocomplete" class="autocomplete-list" style="display: none;"></ul>
+        </div>
+      </div>
+
+      <!-- Upload CV -->
+      <div class="form-group">
+        <label><i class="fas fa-file-pdf"></i> CV (PDF, Word, PNG, JPEG) - IA analyse</label>
+        <div class="file-zone" id="cvDropZone">
+          <i class="fas fa-cloud-upload-alt"></i> Déposez ou cliquez pour votre CV<br>
+          <small>PDF, DOC, DOCX, PNG, JPG</small>
+          <input type="file" id="cvFileInput" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" style="display:none;">
+        </div>
+        <div id="cvAnalysisResult" class="message-info" style="display: none;"></div>
+      </div>
+
+      <!-- UPLOAD BUSINESS PLAN (NOUVEAU) -->
+      <div class="form-group">
+        <label><i class="fas fa-chart-line"></i> Business Plan (format PDF / DOC) - obligatoire pour porteurs</label>
+        <div class="file-zone" id="bpDropZone">
+          <i class="fas fa-file-alt"></i> Déposez ou cliquez pour importer votre Business Plan<br>
+          <small>Formats acceptés: .pdf, .doc, .docx</small>
+          <input type="file" id="bpFileInput" accept=".pdf,.doc,.docx" style="display:none;">
+        </div>
+        <div id="bpUploadResult" class="message-info" style="display: none; background:#F0F3E8;"></div>
+      </div>
+
+      <!-- Vidéo projet 3min -->
+      <div class="form-group">
+        <label><i class="fas fa-video"></i> Présentation vidéo de votre projet (max 3 min)</label>
+        <div class="video-container" id="videoRecorderContainer">
+          <video id="previewVideo" autoplay muted playsinline style="width:100%; max-width:380px; border-radius:1rem;"></video>
+          <div class="flex-btns" style="justify-content:center;">
+            <button id="startRecordBtn" class="btn-sm"><i class="fas fa-circle" style="color:#c25d3a;"></i> Démarrer</button>
+            <button id="stopRecordBtn" class="btn-sm" disabled><i class="fas fa-stop"></i> Arrêter</button>
+            <button id="playbackVideoBtn" class="btn-sm" disabled><i class="fas fa-play"></i> Revoir</button>
+          </div>
+          <div id="videoTimer" class="timer">0:00 / 3:00</div>
+          <div id="videoStatusMsg" class="message-info" style="display: none;"></div>
+          <input type="hidden" id="recordedVideoBlob" value="">
+        </div>
+      </div>
+
+      <!-- Champs conditionnels -->
+      <div id="investisseurExtra" style="display: none;">
+        <div class="message-info"><i class="fas fa-lock"></i> Investisseur : fonds bloqué, déblocage selon avancement.</div>
+        <div class="form-group"><label>Montant à investir (€)</label><input type="number" id="investAmount" placeholder="Montant total du financement bloqué"></div>
+      </div>
+      <div id="porteurExtra" style="display: none;">
+        <div class="message-info"><i class="fas fa-chart-line"></i> Format Business Plan (coût total, coût démarrage) + document uploadé</div>
+        <div class="form-group"><label>Coût total du projet (€)</label><input type="number" id="totalCost" placeholder="ex: 250000"></div>
+        <div class="form-group"><label>Coût de démarrage (€)</label><input type="number" id="startupCost" placeholder="ex: 50000"></div>
+        <div class="form-group"><label>Description rapide du projet</label><textarea rows="2" id="projectDesc" placeholder="Plan d'affaire sommaire..."></textarea></div>
+      </div>
+      <div id="accelerateurExtra" style="display: none;">
+        <div class="message-info"><i class="fas fa-chalkboard-user"></i> Incubateur/Accélérateur</div>
+        <div class="form-group"><label>Nom de l'organisme</label><input type="text" id="orgName" placeholder="ex: Startup Boost Africa"></div>
+      </div>
+      <div id="adminExtra" style="display: none;"><div class="message-info"><i class="fas fa-shield-alt"></i> Accès supervision</div></div>
+
+      <div class="flex-btns">
+        <button class="btn-primary-grad" id="registerFinalBtn"><i class="fas fa-handshake"></i> S'inscrire sur InvestELONGO</button>
+      </div>
+      <div id="registerFeedback" class="message-info" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- SECTION CONNEXION -->
+  <div id="loginSection" style="display: none;">
+    <div class="card-modern">
+      <h3><i class="fas fa-sign-in-alt"></i> Connexion sécurisée</h3>
+      <div class="form-group"><label>Email ou LinkedIn</label><input type="text" id="loginEmail" placeholder="ex: nom@exemple.com"></div>
+      <div class="form-group"><label>Mot de passe / code renforcé</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+      <div class="flex-btns">
+        <button id="request2FABtn" class="btn-outline-glass"><i class="fas fa-mobile-alt"></i> Envoyer code WhatsApp/Gmail</button>
+        <button id="verify2FABtn" class="btn-primary-grad"><i class="fas fa-check-circle"></i> Vérifier & se connecter</button>
+      </div>
+      <div class="form-group"><label>Code de vérification</label><input type="text" id="verificationCode" placeholder="Code reçu"></div>
+      <div id="loginMessage" class="message-info" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- OFFRES & ÉVALUATIONS -->
+  <div id="offersSection">
+    <div class="section-title"><i class="fas fa-tags"></i> Offres proposées 🌍</div>
+    <div class="card-modern">
+      <div class="offer-item"><span><strong>AgriTech Sénégal</strong> - 120k€ pour irrigation solaire</span><span class="badge-offer">Rendement 14%</span></div>
+      <div class="offer-item"><span><strong>EduConnect Côte d'Ivoire</strong> - levée 90k€</span><span class="badge-offer">Equité 10%</span></div>
+      <div class="offer-item"><span><strong>Green Energy Mali</strong> - 350k€ série A</span><span class="badge-offer">Compte bloqué</span></div>
+      <div class="offer-item"><span><strong>Santé Mobile RDC</strong> - amorçage 60k€</span><span class="badge-offer">Incubateur partenaire</span></div>
+    </div>
+  </div>
+
+  <div class="section-title"><i class="fas fa-star-of-life"></i> Évaluation des Incubateurs / Accélérateurs</div>
+  <div class="grid-2col">
+    <div class="card-modern"><h3>Startup Lab</h3><div class="rating-stars" data-incubator="Startup Lab"><i class="far fa-star" data-value="1"></i> <i class="far fa-star" data-value="2"></i> <i class="far fa-star" data-value="3"></i> <i class="far fa-star" data-value="4"></i> <i class="far fa-star" data-value="5"></i></div><p class="pill-badge">Accélérateur panafricain</p></div>
+    <div class="card-modern"><h3>ScaleUp Africa</h3><div class="rating-stars" data-incubator="ScaleUp Africa"><i class="far fa-star" data-value="1"></i> <i class="far fa-star" data-value="2"></i> <i class="far fa-star" data-value="3"></i> <i class="far fa-star" data-value="4"></i> <i class="far fa-star" data-value="5"></i></div><p class="pill-badge">Réseau banques partenaires</p></div>
+    <div class="card-modern"><h3>GreenBoost Incubator</h3><div class="rating-stars" data-incubator="GreenBoost Incubator"><i class="far fa-star" data-value="1"></i> <i class="far fa-star" data-value="2"></i> <i class="far fa-star" data-value="3"></i> <i class="far fa-star" data-value="4"></i> <i class="far fa-star" data-value="5"></i></div><p class="pill-badge">Transition écologique</p></div>
+  </div>
+
+  <div class="section-title"><i class="fas fa-university"></i> Banques partenaires</div>
+  <div class="card-modern">
+    <div class="partner-row"><i class="fas fa-check-circle" style="color:#2C6E49;"></i> Ecobank – Compte séquestre projets innovants</div>
+    <div class="partner-row"><i class="fas fa-check-circle" style="color:#2C6E49;"></i> Banque Atlantique – Fonds déblocage par tranches</div>
+    <div class="partner-row"><i class="fas fa-check-circle" style="color:#2C6E49;"></i> BDM Sénégal – Accompagnement incubateurs</div>
+    <div class="partner-row"><i class="fas fa-check-circle" style="color:#2C6E49;"></i> Afreximbank – Ligne de crédit startup</div>
+  </div>
+
+  <div class="section-title"><i class="fas fa-chart-pie"></i> Répartition des gains</div>
+  <div class="card-modern">
+    <div>🌱 Investisseurs: <strong>68%</strong> | 🚀 Porteurs: <strong>22%</strong> | 🏆 Accélérateurs: <strong>7%</strong> | ⚙️ InvestELONGO: <strong>3%</strong></div>
+    <div class="message-info" style="margin-top:12px;"><i class="fas fa-chart-line"></i> Répartition dynamique selon jalons du projet – transparence totale.</div>
+  </div>
+
+  <!-- SECTION ÉQUIPE (comme dans le PDF) -->
+  <div class="team-section">
+    <h3 style="font-size:1.8rem; text-align:center; justify-content:center;"><i class="fas fa-users"></i> L'Équipe InvestELONGO</h3>
+    <div class="team-grid">
+      <div class="team-card"><i class="fas fa-user-tie"></i><h4>Laila KAFANDO</h4><p>Responsable Management & Stratégie</p><div class="team-role">Gestionnaire & Cheffe de Projet</div></div>
+      <div class="team-card"><i class="fas fa-chalkboard-user"></i><h4>Aoua H. DIALLO</h4><p>Projet Lead</p><div class="team-role">Coordinatrice stratégique</div></div>
+      <div class="team-card"><i class="fas fa-chart-simple"></i><h4>Gloria Victoria Kalanga</h4><p>Directrice Opérationnelle</p><div class="team-role">COO</div></div>
+      <div class="team-card"><i class="fas fa-chart-line"></i><h4>Souleymane Zarami</h4><p>Ingénieur Financier</p><div class="team-role">Expert en structuration</div></div>
+      <div class="team-card"><i class="fas fa-laptop-code"></i><h4>Moustapha ANNE</h4><p>Directeur Technique</p><div class="team-role">CTO - Innovation & IA</div></div>
+    </div>
+    <div style="text-align:center; margin-top:1.2rem;"><i class="fas fa-handshake"></i> Une équipe panafricaine au service de l'émergence économique</div>
+  </div>
+
+  <footer>
+    <i class="fas fa-globe"></i> InvestELONGO — L'avenir de l'Afrique se construit aujourd'hui<br>
+    <small>© 2025 InvestELONGO | Connecter les talents, financer les rêves</small>
+  </footer>
+</div>
+
+<script>
+  // ======================= LISTE PAYS AFRIQUE & MONDE =======================
+  const countriesList = [
+    {name:"Afrique du Sud", flag:"🇿🇦"},{name:"Algérie", flag:"🇩🇿"},{name:"Angola", flag:"🇦🇴"},{name:"Bénin", flag:"🇧🇯"},{name:"Botswana", flag:"🇧🇼"},{name:"Burkina Faso", flag:"🇧🇫"},{name:"Burundi", flag:"🇧🇮"},{name:"Cameroun", flag:"🇨🇲"},{name:"Cap-Vert", flag:"🇨🇻"},{name:"République Centrafricaine", flag:"🇨🇫"},{name:"Tchad", flag:"🇹🇩"},{name:"Comores", flag:"🇰🇲"},{name:"Congo", flag:"🇨🇬"},{name:"RDC", flag:"🇨🇩"},{name:"Côte d'Ivoire", flag:"🇨🇮"},{name:"Djibouti", flag:"🇩🇯"},{name:"Égypte", flag:"🇪🇬"},{name:"Érythrée", flag:"🇪🇷"},{name:"Eswatini", flag:"🇸🇿"},{name:"Éthiopie", flag:"🇪🇹"},{name:"Gabon", flag:"🇬🇦"},{name:"Gambie", flag:"🇬🇲"},{name:"Ghana", flag:"🇬🇭"},{name:"Guinée", flag:"🇬🇳"},{name:"Guinée-Bissau", flag:"🇬🇼"},{name:"Kenya", flag:"🇰🇪"},{name:"Lesotho", flag:"🇱🇸"},{name:"Liberia", flag:"🇱🇷"},{name:"Libye", flag:"🇱🇾"},{name:"Madagascar", flag:"🇲🇬"},{name:"Malawi", flag:"🇲🇼"},{name:"Mali", flag:"🇲🇱"},{name:"Mauritanie", flag:"🇲🇷"},{name:"Maurice", flag:"🇲🇺"},{name:"Maroc", flag:"🇲🇦"},{name:"Mozambique", flag:"🇲🇿"},{name:"Namibie", flag:"🇳🇦"},{name:"Niger", flag:"🇳🇪"},{name:"Nigeria", flag:"🇳🇬"},{name:"Ouganda", flag:"🇺🇬"},{name:"Rwanda", flag:"🇷🇼"},{name:"Sénégal", flag:"🇸🇳"},{name:"Seychelles", flag:"🇸🇨"},{name:"Sierra Leone", flag:"🇸🇱"},{name:"Somalie", flag:"🇸🇴"},{name:"Soudan", flag:"🇸🇩"},{name:"Tanzanie", flag:"🇹🇿"},{name:"Togo", flag:"🇹🇬"},{name:"Tunisie", flag:"🇹🇳"},{name:"Zambie", flag:"🇿🇲"},{name:"Zimbabwe", flag:"🇿🇼"},{name:"France", flag:"🇫🇷"},{name:"Belgique", flag:"🇧🇪"},{name:"Canada", flag:"🇨🇦"}
+  ].sort((a,b)=>a.name.localeCompare(b.name));
+
+  function setupAutocomplete(inputId, suggestionId) {
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(suggestionId);
+    input.addEventListener('input', function() {
+      const val = this.value.toLowerCase();
+      if(val.length === 0) { list.style.display = 'none'; return; }
+      const filtered = countriesList.filter(c => c.name.toLowerCase().includes(val));
+      if(filtered.length === 0) { list.style.display = 'none'; return; }
+      list.innerHTML = '';
+      filtered.forEach(c => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="country-flag">${c.flag}</span> ${c.name}`;
+        li.addEventListener('click', () => { input.value = c.name; list.style.display = 'none'; });
+        list.appendChild(li);
+      });
+      list.style.display = 'block';
+    });
+    document.addEventListener('click', (e) => { if(!input.contains(e.target)) list.style.display = 'none'; });
+  }
+  setupAutocomplete('originCountry', 'originAutocomplete');
+  setupAutocomplete('residenceCountry', 'residenceAutocomplete');
+
+  // Upload CV & Business Plan
+  const cvInput = document.getElementById('cvFileInput');
+  const dropZone = document.getElementById('cvDropZone');
+  const cvAnalysis = document.getElementById('cvAnalysisResult');
+  dropZone.addEventListener('click', () => cvInput.click());
+  cvInput.addEventListener('change', () => { if(cvInput.files[0]) handleCVFile(cvInput.files[0]); });
+  function handleCVFile(file) {
+    cvAnalysis.style.display='block'; cvAnalysis.innerHTML='🧠 Analyse IA en cours... (cursus, diplômes, expériences)';
+    setTimeout(() => { cvAnalysis.innerHTML = `✅ CV "${file.name}" analysé avec succès. Compétences: leadership, gestion de projet, certifications détectées. Score 89%`; }, 1000);
+  }
+  // Business Plan upload
+  const bpInput = document.getElementById('bpFileInput');
+  const bpZone = document.getElementById('bpDropZone');
+  const bpResult = document.getElementById('bpUploadResult');
+  bpZone.addEventListener('click', () => bpInput.click());
+  bpInput.addEventListener('change', () => { if(bpInput.files[0]) { bpResult.style.display='block'; bpResult.innerHTML=`📊 Business Plan "${bpInput.files[0].name}" téléversé avec succès.`; } });
+
+  // Vidéo recording (même logique)
+  let mediaRecorder, recordedChunks = [], stream, timerInterval, startTime;
+  const MAX_SECONDS = 180;
+  const previewVideo = document.getElementById('previewVideo');
+  const startBtn = document.getElementById('startRecordBtn'), stopBtn = document.getElementById('stopRecordBtn'), playbackBtn = document.getElementById('playbackVideoBtn');
+  let recordedBlob = null;
+  async function initCamera() { try { stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true }); previewVideo.srcObject = stream; } catch(e) { } }
+  initCamera();
+  function updateTimer() { let elapsed = Math.floor((Date.now() - startTime) / 1000); let remain = Math.max(0, MAX_SECONDS - elapsed); timerDisplay.innerText = `${Math.floor(elapsed/60)}:${(elapsed%60).toString().padStart(2,'0')} / ${Math.floor(remain/60)}:${(remain%60).toString().padStart(2,'0')}`; if(elapsed >= MAX_SECONDS) stopRecording(); }
+  function startRecording() { if(!stream) return; recordedChunks=[]; mediaRecorder = new MediaRecorder(stream); mediaRecorder.ondataavailable = e => { if(e.data.size>0) recordedChunks.push(e.data); }; mediaRecorder.onstop = () => { recordedBlob = new Blob(recordedChunks, {type:'video/webm'}); const url = URL.createObjectURL(recordedBlob); previewVideo.srcObject=null; previewVideo.src=url; playbackBtn.disabled=false; document.getElementById('videoStatusMsg').innerHTML='✅ Vidéo enregistrée (max 3min)'; }; mediaRecorder.start(1000); startTime=Date.now(); timerInterval=setInterval(updateTimer,1000); startBtn.disabled=true; stopBtn.disabled=false; }
+  function stopRecording() { if(mediaRecorder && mediaRecorder.state==='recording') mediaRecorder.stop(); clearInterval(timerInterval); startBtn.disabled=false; stopBtn.disabled=true; if(stream) stream.getTracks().forEach(t=>t.stop()); initCamera(); }
+  startBtn.addEventListener('click', startRecording);
+  stopBtn.addEventListener('click', stopRecording);
+  playbackBtn.addEventListener('click',()=>{ if(recordedBlob) window.open(URL.createObjectURL(recordedBlob), '_blank'); });
+  const timerDisplay = document.getElementById('videoTimer');
+
+  // Toggle inscriptions
+  document.getElementById('showRegisterBtn').onclick = () => { document.getElementById('registerSection').style.display='block'; document.getElementById('loginSection').style.display='none'; };
+  document.getElementById('showLoginBtn').onclick = () => { document.getElementById('registerSection').style.display='none'; document.getElementById('loginSection').style.display='block'; };
+  const roleSelect = document.getElementById('roleSelect');
+  const invDiv = document.getElementById('investisseurExtra'), portDiv = document.getElementById('porteurExtra'), accDiv = document.getElementById('accelerateurExtra'), adminDiv2 = document.getElementById('adminExtra');
+  roleSelect.onchange = () => { let v=roleSelect.value; invDiv.style.display=v==='investisseur'?'block':'none'; portDiv.style.display=v==='porteur'?'block':'none'; accDiv.style.display=v==='accelerateur'?'block':'none'; adminDiv2.style.display=v==='admin'?'block':'none'; };
+  roleSelect.onchange();
+  const registerFeedback = document.getElementById('registerFeedback');
+  document.getElementById('registerFinalBtn').onclick = () => {
+    let origin=document.getElementById('originCountry').value.trim(), residence=document.getElementById('residenceCountry').value.trim();
+    if(!origin || !residence) { showFeedback(registerFeedback,"🌍 Veuillez renseigner les pays","warning"); return; }
+    let hasBP=false; if(roleSelect.value==='porteur' && (!bpInput.files.length)) { showFeedback(registerFeedback,"📄 Business Plan requis pour les porteurs de projet","warning"); return; } else hasBP=true;
+    showFeedback(registerFeedback,"✅ Félicitations ! Inscription InvestELONGO validée. L'avenir de l'Afrique commence ici.","success");
+  };
+  function showFeedback(el, msg, type) { el.style.display='block'; el.innerHTML=msg; setTimeout(()=>el.style.display='none',4000); }
+
+  // Connexion 2FA
+  let sentCode2=null;
+  document.getElementById('request2FABtn').onclick = () => { let email=document.getElementById('loginEmail').value.trim(); if(!email) { alert("Email requis"); return; } sentCode2=Math.floor(100000+Math.random()*900000).toString(); alert(`🔐 Code InvestELONGO: ${sentCode2}`); document.getElementById('loginMessage').innerHTML=`Code envoyé à ${email}`; document.getElementById('loginMessage').style.display='block'; };
+  document.getElementById('verify2FABtn').onclick = () => { if(document.getElementById('verificationCode').value===sentCode2) alert("Connexion réussie ! Bienvenue sur InvestELONGO."); else alert("Code invalide"); };
+  document.querySelectorAll('.rating-stars').forEach(c=>{ let stars=c.querySelectorAll('.fa-star'); let incubator=c.getAttribute('data-incubator'); function setRating(v){ stars.forEach((s,i)=>{ if(i<v) s.className="fas fa-star"; else s.className="far fa-star"; }); localStorage.setItem(`rate_${incubator}`,v); } stars.forEach(s=>s.addEventListener('click',()=>setRating(parseInt(s.getAttribute('data-value'))))); let saved=localStorage.getItem(`rate_${incubator}`); if(saved) setRating(parseInt(saved)); });
+</script>
+</body>
+</html>
